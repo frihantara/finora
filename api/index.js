@@ -42,9 +42,9 @@ function flatten(src) {
 function routeOf(pathname, query) {
   if (query.__r) return query.__r;
   if (pathname === '/' || pathname === '/index.php' || pathname === '/index') return 'index';
-  if (pathname === '/login.php') return 'login';
-  if (pathname === '/register.php') return 'register';
-  if (pathname === '/logout.php') return 'logout';
+  if (pathname === '/login' || pathname === '/login.php') return 'login';
+  if (pathname === '/register' || pathname === '/register.php') return 'register';
+  if (pathname === '/logout' || pathname === '/logout.php') return 'logout';
   if (pathname.indexOf('/actions/') === 0) return 'action';
   return 'index';
 }
@@ -86,7 +86,7 @@ module.exports = async function handler(req, res) {
   const qstr = K.qs(query);
   const c = {
     sess, query, method, body: {}, user: undefined, settings: null,
-    currentUrl: (route === 'index' ? '/index.php' : u.pathname) + (qstr ? '?' + qstr : ''),
+    currentUrl: (route === 'index' ? '/' : u.pathname) + (qstr ? '?' + qstr : ''),
     old: {}, reopen: '',
   };
   if (method === 'GET') {
@@ -132,13 +132,13 @@ module.exports = async function handler(req, res) {
 async function loginRoute() {
   if (K.ctx().method === 'POST') return A.loginPost();
   if (await K.current_user()) K.redirect(K.url('dashboard'));
-  if ((await K.users_count()) === 0) K.redirect('/register.php');
+  if ((await K.users_count()) === 0) K.redirect('/register');
   return V.loginPage();
 }
 
 async function registerRoute() {
   if (K.ctx().method === 'POST') {
-    if ((await K.users_count()) > 0) { K.flash('warning', 'Akun pemilik sudah dibuat. Silakan masuk.'); K.redirect('/login.php'); }
+    if ((await K.users_count()) > 0) { K.flash('warning', 'Akun pemilik sudah dibuat. Silakan masuk.'); K.redirect('/login'); }
     return A.registerPost();
   }
   if (await K.current_user()) K.redirect(K.url('dashboard'));

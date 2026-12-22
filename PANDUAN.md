@@ -40,7 +40,7 @@ Lakukan ini SEBELUM membuka situsnya pertama kali.
 3. Neon Console -> project kamu -> SQL Editor -> tempel isi `finora-import.sql` -> Run.
 4. Buka situs Vercel kamu dan masuk dengan email + password lama (hash password ikut dipindahkan).
 
-Kalau tidak ada data lama: lewati langkah ini. Buka situs, lalu buat akun pemilik di halaman setup (`/register.php`).
+Kalau tidak ada data lama: lewati langkah ini. Buka situs, lalu buat akun pemilik di halaman setup (`/register`).
 Isi `SETUP_KEY` di Environment Variables kalau ingin halaman setup dikunci.
 
 ## Catatan

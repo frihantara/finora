@@ -1,10 +1,16 @@
 {
+  "redirects": [
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/login.php", "destination": "/login", "permanent": true },
+    { "source": "/register.php", "destination": "/register", "permanent": true },
+    { "source": "/logout.php", "destination": "/logout", "permanent": true },
+    { "source": "/actions/:name.php", "destination": "/actions/:name", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/api/index?__r=index" },
-    { "source": "/index.php", "destination": "/api/index?__r=index" },
-    { "source": "/login.php", "destination": "/api/index?__r=login" },
-    { "source": "/register.php", "destination": "/api/index?__r=register" },
-    { "source": "/logout.php", "destination": "/api/index?__r=logout" },
+    { "source": "/login", "destination": "/api/index?__r=login" },
+    { "source": "/register", "destination": "/api/index?__r=register" },
+    { "source": "/logout", "destination": "/api/index?__r=logout" },
     { "source": "/actions/:name", "destination": "/api/index?__r=action&name=:name" }
   ],
   "headers": [
