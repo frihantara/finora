@@ -1,0 +1,18 @@
+{
+  "name": "finora-vercel",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FINORA - aplikasi keuangan pribadi (Node.js + Postgres) untuk Vercel",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "import-sql": "node scripts/make-import-sql.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}

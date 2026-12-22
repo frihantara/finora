@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?__r=index" },
+    { "source": "/index.php", "destination": "/api/index?__r=index" },
+    { "source": "/login.php", "destination": "/api/index?__r=login" },
+    { "source": "/register.php", "destination": "/api/index?__r=register" },
+    { "source": "/logout.php", "destination": "/api/index?__r=logout" },
+    { "source": "/actions/:name", "destination": "/api/index?__r=action&name=:name" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
