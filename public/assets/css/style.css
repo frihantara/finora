@@ -851,3 +851,10 @@ html.boot-redirect body { display: none; }
 .brand-mark .logo-svg { width: 100%; height: 100%; display: block; }
 
 .modal-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+
+/* Sembunyikan saldo */
+.bal-toggle { background: transparent; border: 0; padding: 2px 4px; color: inherit; opacity: .8; display: inline-flex; align-items: center; cursor: pointer; }
+.bal-toggle .bal-eyeoff, .hide-bal .bal-toggle .bal-eye { display: none; }
+.hide-bal .bal-toggle .bal-eyeoff { display: inline-block; }
+.hide-bal .hero-amount, .hide-bal .wallet-pill strong, .hide-bal .total-chip strong, .hide-bal .wallet-balance { filter: blur(9px); user-select: none; -webkit-user-select: none; pointer-events: none; }
+.hide-bal .wallet-balance { pointer-events: auto; }
