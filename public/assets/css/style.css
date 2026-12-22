@@ -849,3 +849,5 @@ html.boot-redirect body { display: none; }
 .brand-mark.sm { border-radius: 9px; }
 .brand-mark.lg { border-radius: 17px; }
 .brand-mark .logo-svg { width: 100%; height: 100%; display: block; }
+
+.modal-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
